@@ -29,6 +29,7 @@ public class PlayerFactory {
      *
      * @return A new player.
      */
+    //LawOfDemeter Violation found
     public Player createPacMan() {
         return new Player(getSprites().getPacmanSprites(), getSprites().getPacManDeathAnimation());
     }

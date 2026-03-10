@@ -127,4 +127,9 @@ public abstract class Square {
      */
     public abstract Sprite getSprite();
 
+    //refactored code below adding method isOccupied() to check if the square has any occupants
+    public boolean isOccupied(Unit unit) {
+        return occupants.contains(unit);
+    }
+
 }

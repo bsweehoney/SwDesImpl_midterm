@@ -100,8 +100,9 @@ public abstract class Unit {
      *         unit listed as one of its occupiers, or if this unit is currently
      *         not occupying any square.
      */
+    //LawOfDemeter Violation found and refactored
     protected boolean invariant() {
-        return square == null || square.getOccupants().contains(this);
+        return square == null || square.isOccupied(this);
     }
 
     /**

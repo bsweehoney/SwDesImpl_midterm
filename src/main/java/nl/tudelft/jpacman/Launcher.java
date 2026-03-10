@@ -21,193 +21,170 @@ import nl.tudelft.jpacman.ui.Action;
 import nl.tudelft.jpacman.ui.PacManUI;
 import nl.tudelft.jpacman.ui.PacManUiBuilder;
 
-/**
- * Creates and launches the JPacMan UI.
- * 
- * @author Jeroen Roosen
- */
 @SuppressWarnings("PMD.TooManyMethods")
 public class Launcher {
 
-    private static final PacManSprites SPRITE_STORE = new PacManSprites();
+    static PacManSprites spriteStore = new PacManSprites();
 
-    public static final String DEFAULT_MAP = "/board.txt";
-    private String levelMap = DEFAULT_MAP;
+    public static String defaultMap = "/board.txt";
 
-    private PacManUI pacManUI;
-    private Game game;
+    String levelMap = defaultMap;
 
-    /**
-     * @return The game object this launcher will start when {@link #launch()}
-     *         is called.
-     */
+    PacManUI pacManUI;
+
+    Game game;
+
     public Game getGame() {
         return game;
     }
 
-    /**
-     * The map file used to populate the level.
-     *
-     * @return The name of the map file.
-     */
-    protected String getLevelMap() {
+    String getLevelMap() {
         return levelMap;
     }
 
-    /**
-     * Set the name of the file containing this level's map.
-     *
-     * @param fileName
-     *            Map to be used.
-     * @return Level corresponding to the given map.
-     */
     public Launcher withMapFile(String fileName) {
         levelMap = fileName;
         return this;
     }
 
-    /**
-     * Creates a new game using the level from {@link #makeLevel()}.
-     *
-     * @return a new Game.
-     */
     public Game makeGame() {
-        GameFactory gf = getGameFactory();
+        GameFactory gameFactory = getGameFactory();
         Level level = makeLevel();
-        game = gf.createSinglePlayerGame(level, loadPointCalculator());
+        PointCalculator calculator = loadPointCalculator();
+
+        game = gameFactory.createSinglePlayerGame(level, calculator);
         return game;
     }
 
-    private PointCalculator loadPointCalculator() {
-        return new PointCalculatorLoader().load();
+    PointCalculator loadPointCalculator() {
+        PointCalculatorLoader loader = new PointCalculatorLoader();
+        return loader.load();
     }
 
-    /**
-     * Creates a new level. By default this method will use the map parser to
-     * parse the default board stored in the <code>board.txt</code> resource.
-     *
-     * @return A new level.
-     */
     public Level makeLevel() {
+        MapParser parser = getMapParser();
+        String mapFile = getLevelMap();
+
         try {
-            return getMapParser().parseMap(getLevelMap());
-        } catch (IOException e) {
+            return parser.parseMap(mapFile);
+        } catch (IOException exception) {
             throw new PacmanConfigurationException(
-                    "Unable to create level, name = " + getLevelMap(), e);
+                "Unable to create level, name = " + mapFile, exception
+            );
         }
     }
 
-    /**
-     * @return A new map parser object using the factories from
-     *         {@link #getLevelFactory()} and {@link #getBoardFactory()}.
-     */
-    protected MapParser getMapParser() {
-        return new MapParser(getLevelFactory(), getBoardFactory());
+    MapParser getMapParser() {
+        LevelFactory levelFactory = getLevelFactory();
+        BoardFactory boardFactory = getBoardFactory();
+        return new MapParser(levelFactory, boardFactory);
     }
 
-    /**
-     * @return A new board factory using the sprite store from
-     *         {@link #getSpriteStore()}.
-     */
-    protected BoardFactory getBoardFactory() {
-        return new BoardFactory(getSpriteStore());
+    BoardFactory getBoardFactory() {
+        PacManSprites sprites = getSpriteStore();
+        return new BoardFactory(sprites);
     }
 
-    /**
-     * @return The default {@link PacManSprites}.
-     */
-    protected PacManSprites getSpriteStore() {
-        return SPRITE_STORE;
+    PacManSprites getSpriteStore() {
+        return spriteStore;
     }
 
-    /**
-     * @return A new factory using the sprites from {@link #getSpriteStore()}
-     *         and the ghosts from {@link #getGhostFactory()}.
-     */
-    protected LevelFactory getLevelFactory() {
-        return new LevelFactory(getSpriteStore(), getGhostFactory(), loadPointCalculator());
+    LevelFactory getLevelFactory() {
+        PacManSprites sprites = getSpriteStore();
+        GhostFactory ghostFactory = getGhostFactory();
+        PointCalculator calculator = loadPointCalculator();
+
+        return new LevelFactory(sprites, ghostFactory, calculator);
     }
 
-    /**
-     * @return A new factory using the sprites from {@link #getSpriteStore()}.
-     */
-    protected GhostFactory getGhostFactory() {
-        return new GhostFactory(getSpriteStore());
+    GhostFactory getGhostFactory() {
+        PacManSprites sprites = getSpriteStore();
+        return new GhostFactory(sprites);
     }
 
-    /**
-     * @return A new factory using the players from {@link #getPlayerFactory()}.
-     */
-    protected GameFactory getGameFactory() {
-        return new GameFactory(getPlayerFactory());
+    GameFactory getGameFactory() {
+        PlayerFactory playerFactory = getPlayerFactory();
+        return new GameFactory(playerFactory);
     }
 
-    /**
-     * @return A new factory using the sprites from {@link #getSpriteStore()}.
-     */
-    protected PlayerFactory getPlayerFactory() {
-        return new PlayerFactory(getSpriteStore());
+    PlayerFactory getPlayerFactory() {
+        PacManSprites sprites = getSpriteStore();
+        return new PlayerFactory(sprites);
     }
 
-    /**
-     * Adds key events UP, DOWN, LEFT and RIGHT to a game.
-     *
-     * @param builder
-     *            The {@link PacManUiBuilder} that will provide the UI.
-     */
-    protected void addSinglePlayerKeys(final PacManUiBuilder builder) {
-        builder.addKey(KeyEvent.VK_UP, moveTowardsDirection(Direction.NORTH))
-                .addKey(KeyEvent.VK_DOWN, moveTowardsDirection(Direction.SOUTH))
-                .addKey(KeyEvent.VK_LEFT, moveTowardsDirection(Direction.WEST))
-                .addKey(KeyEvent.VK_RIGHT, moveTowardsDirection(Direction.EAST));
+    void addSinglePlayerKeys(PacManUiBuilder builder) {
+        builder.addKey(KeyEvent.VK_UP, moveTowardsDirection(Direction.NORTH));
+        builder.addKey(KeyEvent.VK_DOWN, moveTowardsDirection(Direction.SOUTH));
+        builder.addKey(KeyEvent.VK_LEFT, moveTowardsDirection(Direction.WEST));
+        builder.addKey(KeyEvent.VK_RIGHT, moveTowardsDirection(Direction.EAST));
     }
 
-    private Action moveTowardsDirection(Direction direction) {
-        return () -> {
-            assert game != null;
-            getGame().move(getSinglePlayer(getGame()), direction);
-        };
+    Action moveTowardsDirection(Direction direction) {
+        return () -> moveSinglePlayer(direction);
     }
 
-    private Player getSinglePlayer(final Game game) {
-        List<Player> players = game.getPlayers();
+    void moveSinglePlayer(Direction direction) {
+        Game currentGame = requireGame();
+        Player player = singlePlayerOf(currentGame);
+        movePlayer(currentGame, player, direction);
+    }
+
+    void movePlayer(Game currentGame, Player player, Direction direction) {
+        currentGame.move(player, direction);
+    }
+
+    Game requireGame() {
+        assert game != null;
+        return game;
+    }
+
+    Player singlePlayerOf(Game currentGame) {
+        List<Player> players = playersOf(currentGame);
+
         if (players.isEmpty()) {
             throw new IllegalArgumentException("Game has 0 players.");
         }
+
+        return firstPlayer(players);
+    }
+
+    List<Player> playersOf(Game currentGame) {
+        return currentGame.getPlayers();
+    }
+
+    Player firstPlayer(List<Player> players) {
         return players.get(0);
     }
 
-    /**
-     * Creates and starts a JPac-Man game.
-     */
+    PacManUiBuilder createConfiguredBuilder() {
+        PacManUiBuilder builder = createBaseBuilder();
+        addSinglePlayerKeys(builder);
+        return builder;
+    }
+
+    PacManUiBuilder createBaseBuilder() {
+        PacManUiBuilder builder = new PacManUiBuilder();
+        builder.withDefaultButtons();
+        return builder;
+    }
+
     public void launch() {
         makeGame();
-        PacManUiBuilder builder = new PacManUiBuilder().withDefaultButtons();
-        addSinglePlayerKeys(builder);
-        pacManUI = builder.build(getGame());
+
+        PacManUiBuilder builder = createConfiguredBuilder();
+        Game runningGame = requireGame();
+
+        pacManUI = builder.build(runningGame);
         pacManUI.start();
     }
 
-    /**
-     * Disposes of the UI. For more information see
-     * {@link javax.swing.JFrame#dispose()}.
-     *
-     * Precondition: The game was launched first.
-     */
     public void dispose() {
         assert pacManUI != null;
         pacManUI.dispose();
     }
 
-    /**
-     * Main execution method for the Launcher.
-     *
-     * @param args
-     *            The command line arguments - which are ignored.
-     * @throws IOException
-     *             When a resource could not be read.
-     */
     public static void main(String[] args) throws IOException {
-        new Launcher().launch();
+        Launcher launcher = new Launcher();
+        launcher.launch();
     }
 }

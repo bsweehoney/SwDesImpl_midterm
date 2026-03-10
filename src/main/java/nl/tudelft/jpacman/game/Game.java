@@ -10,98 +10,79 @@ import nl.tudelft.jpacman.points.PointCalculator;
 
 /**
  * A basic implementation of a Pac-Man game.
- *
- * @author Jeroen Roosen 
  */
 public abstract class Game implements LevelObserver {
 
-    /**
-     * <code>true</code> if the game is in progress.
-     */
-    private boolean inProgress;
+    boolean inProgress;
 
-    /**
-     * Object that locks the start and stop methods.
-     */
-    private final Object progressLock = new Object();
+    Object progressLock = new Object();
 
-    /**
-     * The algorithm used to calculate the points that
-     * they player gets whenever some action happens.
-     */
-    private PointCalculator pointCalculator;
+    PointCalculator pointCalculator;
 
-    /**
-     * Creates a new game.
-     *
-     * @param pointCalculator
-     *             The way to calculate points upon collisions.
-     */
+    GameSession session;
+
     protected Game(PointCalculator pointCalculator) {
         this.pointCalculator = pointCalculator;
-        inProgress = false;
+        this.inProgress = false;
+        this.session = new GameSession(this);
     }
 
-    /**
-     * Starts or resumes the game.
-     */
     public void start() {
         synchronized (progressLock) {
             if (isInProgress()) {
                 return;
             }
-            if (getLevel().isAnyPlayerAlive() && getLevel().remainingPellets() > 0) {
-                inProgress = true;
-                getLevel().addObserver(this);
-                getLevel().start();
-            }
+
+            session.startSession();
         }
     }
 
-    /**
-     * Pauses the game.
-     */
     public void stop() {
         synchronized (progressLock) {
             if (!isInProgress()) {
                 return;
             }
-            inProgress = false;
-            getLevel().stop();
+
+            session.stopSession();
         }
     }
 
-    /**
-     * @return <code>true</code> iff the game is started and in progress.
-     */
     public boolean isInProgress() {
         return inProgress;
     }
 
-    /**
-     * @return An immutable list of the participants of this game.
-     */
+    void setInProgress(boolean inProgressState) {
+        inProgress = inProgressState;
+    }
+
     public abstract List<Player> getPlayers();
 
-    /**
-     * @return The level currently being played.
-     */
     public abstract Level getLevel();
 
-    /**
-     * Moves the specified player one square in the given direction.
-     *
-     * @param player
-     *            The player to move.
-     * @param direction
-     *            The direction to move in.
-     */
     public void move(Player player, Direction direction) {
-        if (isInProgress()) {
-            // execute player move.
-            getLevel().move(player, direction);
-            pointCalculator.pacmanMoved(player, direction);
+        if (!isInProgress()) {
+            return;
         }
+
+        movePlayer(player, direction);
+        registerMove(player, direction);
+    }
+
+    void movePlayer(Player player, Direction direction) {
+        Level level = currentLevel();
+        level.move(player, direction);
+    }
+
+    void registerMove(Player player, Direction direction) {
+        pointCalculator.pacmanMoved(player, direction);
+    }
+
+    Level currentLevel() {
+        return getLevel();
+    }
+
+    boolean canStartGame() {
+        return session.canStartSession();
     }
 
     @Override

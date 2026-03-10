@@ -182,24 +182,44 @@ public class MapParser {
      * @param text Map to be checked
      * @throws PacmanConfigurationException if map is not OK.
      */
+
+    // Refactoring note:
+    // This method originally contained multiple validation checks that increased
+    // cyclomatic complexity. The validation steps were extracted into helper
+    // methods to improve readability
     private void checkMapFormat(List<String> text) {
+        validateTextNotNull(text);
+        validateTextNotEmpty(text);
+        int width = getMapWidth(text);
+        validateLineWidths(text, width);
+    }
+
+    private void validateTextNotNull(List<String> text){
         if (text == null) {
             throw new PacmanConfigurationException(
                 "Input text cannot be null.");
         }
+    }
 
+    private void validateTextNotEmpty(List<String> text){
         if (text.isEmpty()) {
             throw new PacmanConfigurationException(
                 "Input text must consist of at least 1 row.");
         }
+    }
 
+    private int getMapWidth(List<String> text){
         int width = text.get(0).length();
 
         if (width == 0) {
             throw new PacmanConfigurationException(
                 "Input text lines cannot be empty.");
         }
+        return width;
 
+    }
+
+    private void validateLineWidths(List<String> text, int width){
         for (String line : text) {
             if (line.length() != width) {
                 throw new PacmanConfigurationException(
@@ -207,6 +227,8 @@ public class MapParser {
             }
         }
     }
+    
+
 
     /**
      * Parses the provided input stream as a character stream and passes it

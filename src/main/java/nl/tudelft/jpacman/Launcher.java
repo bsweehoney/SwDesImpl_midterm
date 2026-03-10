@@ -88,9 +88,16 @@ public class Launcher {
      *
      * @return A new level.
      */
+
+    // Refactoring note:
+    // This code was refactored to avoid chaining method calls such as
+    // getMapParser().parseMap(getLevelMap()). Introducing local variables
+    // makes the interactions clearer and reduces the Law of Demeter violation.
     public Level makeLevel() {
         try {
-            return getMapParser().parseMap(getLevelMap());
+            final MapParser parser = new MapParser(getLevelFactory(), getBoardFactory());
+            final String mapName = getLevelMap();
+            return parser.parseMap(mapName);
         } catch (IOException e) {
             throw new PacmanConfigurationException(
                     "Unable to create level, name = " + getLevelMap(), e);
@@ -155,11 +162,16 @@ public class Launcher {
      * @param builder
      *            The {@link PacManUiBuilder} that will provide the UI.
      */
+
+    // Refactoring note:
+    // This code was refactored to avoid chaining method calls such as
+    // getMapParser().parseMap(getLevelMap()). Introducing local variables
+    // makes the interactions clearer and reduces the Law of Demeter violation.
     protected void addSinglePlayerKeys(final PacManUiBuilder builder) {
-        builder.addKey(KeyEvent.VK_UP, moveTowardsDirection(Direction.NORTH))
-                .addKey(KeyEvent.VK_DOWN, moveTowardsDirection(Direction.SOUTH))
-                .addKey(KeyEvent.VK_LEFT, moveTowardsDirection(Direction.WEST))
-                .addKey(KeyEvent.VK_RIGHT, moveTowardsDirection(Direction.EAST));
+        builder.addKey(KeyEvent.VK_UP, moveTowardsDirection(Direction.NORTH));
+        builder.addKey(KeyEvent.VK_DOWN, moveTowardsDirection(Direction.SOUTH));
+        builder.addKey(KeyEvent.VK_LEFT, moveTowardsDirection(Direction.WEST));
+        builder.addKey(KeyEvent.VK_RIGHT, moveTowardsDirection(Direction.EAST));
     }
 
     private Action moveTowardsDirection(Direction direction) {
@@ -168,6 +180,7 @@ public class Launcher {
             getGame().move(getSinglePlayer(getGame()), direction);
         };
     }
+    
 
     private Player getSinglePlayer(final Game game) {
         List<Player> players = game.getPlayers();

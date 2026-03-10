@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2026-03-10T00:02:39.478">
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd" version="6.55.0" timestamp="2026-03-10T02:35:44.255">
 <file name="C:\Users\kenne\OneDrive\Desktop\itcs_6112\SwDesImpl_midterm\src\main\java\nl\tudelft\jpacman\Launcher.java">
 <violation beginline="30" endline="213" begincolumn="8" endcolumn="1" rule="AtLeastOneConstructor" ruleset="Code Style" package="nl.tudelft.jpacman" class="Launcher" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#atleastoneconstructor" priority="3">
 Each class should declare at least one constructor
@@ -487,17 +487,11 @@ Potential violation of Law of Demeter (object not created locally)
 <violation beginline="189" endline="189" begincolumn="22" endcolumn="34" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.level" class="Level" method="move" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'occupant' could be declared final
 </violation>
-<violation beginline="231" endline="231" begincolumn="38" endcolumn="44" rule="CloseResource" ruleset="Error Prone" package="nl.tudelft.jpacman.level" class="Level" method="startNPCs" variable="service" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#closeresource" priority="3">
-Ensure that resources like this ScheduledExecutorService object are closed after use
-</violation>
 <violation beginline="231" endline="231" begincolumn="13" endcolumn="91" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.level" class="Level" method="startNPCs" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'service' could be declared final
 </violation>
 <violation beginline="245" endline="245" begincolumn="14" endcolumn="57" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.level" class="Level" method="stopNPCs" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'entry' could be declared final
-</violation>
-<violation beginline="246" endline="246" begincolumn="38" endcolumn="45" rule="CloseResource" ruleset="Error Prone" package="nl.tudelft.jpacman.level" class="Level" method="stopNPCs" variable="schedule" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#closeresource" priority="3">
-Ensure that resources like this ScheduledExecutorService object are closed after use
 </violation>
 <violation beginline="246" endline="246" begincolumn="13" endcolumn="64" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.level" class="Level" method="stopNPCs" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'schedule' could be declared final
@@ -811,7 +805,7 @@ Parameter 'player' is not assigned and could be declared final
 </violation>
 </file>
 <file name="C:\Users\kenne\OneDrive\Desktop\itcs_6112\SwDesImpl_midterm\src\main\java\nl\tudelft\jpacman\level\PlayerFactory.java">
-<violation beginline="23" endline="23" begincolumn="26" endcolumn="50" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.level" class="PlayerFactory" method="PlayerFactory" variable="spriteStore" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
+<violation beginline="28" endline="28" begincolumn="26" endcolumn="50" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.level" class="PlayerFactory" method="PlayerFactory" variable="spriteStore" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
 Parameter 'spriteStore' is not assigned and could be declared final
 </violation>
 </file>
@@ -1452,64 +1446,64 @@ Potential violation of Law of Demeter (object not created locally)
 </violation>
 </file>
 <file name="C:\Users\kenne\OneDrive\Desktop\itcs_6112\SwDesImpl_midterm\src\main\java\nl\tudelft\jpacman\sprite\PacManSprites.java">
-<violation beginline="16" endline="155" begincolumn="8" endcolumn="1" rule="AtLeastOneConstructor" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#atleastoneconstructor" priority="3">
+<violation beginline="17" endline="158" begincolumn="8" endcolumn="1" rule="AtLeastOneConstructor" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#atleastoneconstructor" priority="3">
 Each class should declare at least one constructor
 </violation>
-<violation beginline="37" endline="37" begincolumn="30" endcolumn="52" rule="LongVariable" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" variable="PACMAN_ANIMATION_FRAMES" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#longvariable" priority="3">
+<violation beginline="38" endline="38" begincolumn="30" endcolumn="52" rule="LongVariable" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" variable="PACMAN_ANIMATION_FRAMES" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#longvariable" priority="3">
 Avoid excessively long variable names like PACMAN_ANIMATION_FRAMES
 </violation>
-<violation beginline="42" endline="42" begincolumn="30" endcolumn="48" rule="LongVariable" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" variable="PACMAN_DEATH_FRAMES" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#longvariable" priority="3">
+<violation beginline="43" endline="43" begincolumn="30" endcolumn="48" rule="LongVariable" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" variable="PACMAN_DEATH_FRAMES" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#longvariable" priority="3">
 Avoid excessively long variable names like PACMAN_DEATH_FRAMES
 </violation>
-<violation beginline="47" endline="47" begincolumn="30" endcolumn="51" rule="LongVariable" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" variable="GHOST_ANIMATION_FRAMES" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#longvariable" priority="3">
+<violation beginline="48" endline="48" begincolumn="30" endcolumn="51" rule="LongVariable" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" variable="GHOST_ANIMATION_FRAMES" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#longvariable" priority="3">
 Avoid excessively long variable names like GHOST_ANIMATION_FRAMES
 </violation>
-<violation beginline="65" endline="65" begincolumn="9" endcolumn="44" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="66" endline="66" begincolumn="9" endcolumn="44" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'resource' could be declared final
 </violation>
-<violation beginline="67" endline="67" begincolumn="9" endcolumn="47" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="68" endline="68" begincolumn="9" endcolumn="47" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'baseImage' could be declared final
 </violation>
-<violation beginline="68" endline="69" begincolumn="9" endcolumn="35" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="69" endline="70" begincolumn="9" endcolumn="35" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'animation' could be declared final
 </violation>
-<violation beginline="70" endline="70" begincolumn="9" endcolumn="37" rule="LawOfDemeter" ruleset="Design" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+<violation beginline="71" endline="71" begincolumn="9" endcolumn="37" rule="LawOfDemeter" ruleset="Design" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getPacManDeathAnimation" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
 Potential violation of Law of Demeter (object not created locally)
 </violation>
-<violation beginline="84" endline="84" begincolumn="69" endcolumn="78" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="frames" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
+<violation beginline="85" endline="85" begincolumn="69" endcolumn="78" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="frames" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
 Parameter 'frames' is not assigned and could be declared final
 </violation>
-<violation beginline="84" endline="84" begincolumn="52" endcolumn="66" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="resource" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
+<violation beginline="85" endline="85" begincolumn="52" endcolumn="66" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="resource" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
 Parameter 'resource' is not assigned and could be declared final
 </violation>
-<violation beginline="85" endline="85" begincolumn="9" endcolumn="55" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="86" endline="86" begincolumn="9" endcolumn="55" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'sprite' could be declared final
 </violation>
-<violation beginline="87" endline="87" begincolumn="9" endcolumn="47" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="88" endline="88" begincolumn="9" endcolumn="47" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'baseImage' could be declared final
 </violation>
-<violation beginline="89" endline="90" begincolumn="13" endcolumn="43" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="90" endline="91" begincolumn="13" endcolumn="43" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'directionSprite' could be declared final
 </violation>
-<violation beginline="91" endline="92" begincolumn="13" endcolumn="46" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="92" endline="93" begincolumn="13" endcolumn="46" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'animation' could be declared final
 </violation>
-<violation beginline="93" endline="93" begincolumn="13" endcolumn="40" rule="LawOfDemeter" ruleset="Design" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+<violation beginline="94" endline="94" begincolumn="13" endcolumn="40" rule="LawOfDemeter" ruleset="Design" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="directionSprite" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
 Potential violation of Law of Demeter (object not created locally)
 </violation>
-<violation beginline="107" endline="107" begincolumn="50" endcolumn="65" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" variable="color" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
+<violation beginline="108" endline="108" begincolumn="50" endcolumn="65" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" variable="color" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
 Parameter 'color' is not assigned and could be declared final
 </violation>
-<violation beginline="110" endline="111" begincolumn="9" endcolumn="20" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
+<violation beginline="111" endline="112" begincolumn="9" endcolumn="20" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'resource' could be declared final
 </violation>
-<violation beginline="110" endline="110" begincolumn="46" endcolumn="71" rule="LawOfDemeter" ruleset="Design" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+<violation beginline="111" endline="111" begincolumn="46" endcolumn="71" rule="LawOfDemeter" ruleset="Design" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
 Potential violation of Law of Demeter (method chain calls)
 </violation>
-<violation beginline="110" endline="110" begincolumn="46" endcolumn="71" rule="UseLocaleWithCaseConversions" ruleset="Error Prone" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#uselocalewithcaseconversions" priority="3">
+<violation beginline="111" endline="111" begincolumn="46" endcolumn="71" rule="UseLocaleWithCaseConversions" ruleset="Error Prone" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="getGhostSprite" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#uselocalewithcaseconversions" priority="3">
 When doing a String.toLowerCase()/toUpperCase() call, use a Locale
 </violation>
-<violation beginline="144" endline="144" begincolumn="30" endcolumn="44" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="loadSprite" variable="resource" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
+<violation beginline="145" endline="145" begincolumn="30" endcolumn="44" rule="MethodArgumentCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.sprite" class="PacManSprites" method="loadSprite" variable="resource" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#methodargumentcouldbefinal" priority="3">
 Parameter 'resource' is not assigned and could be declared final
 </violation>
 </file>
@@ -1685,9 +1679,6 @@ Local variable 'buttonPanel' could be declared final
 </violation>
 <violation beginline="90" endline="90" begincolumn="9" endcolumn="49" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.ui" class="PacManUI" method="PacManUI" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'contentPanel' could be declared final
-</violation>
-<violation beginline="105" endline="105" begincolumn="34" endcolumn="40" rule="CloseResource" ruleset="Error Prone" package="nl.tudelft.jpacman.ui" class="PacManUI" method="start" variable="service" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_errorprone.html#closeresource" priority="3">
-Ensure that resources like this ScheduledExecutorService object are closed after use
 </violation>
 <violation beginline="105" endline="105" begincolumn="9" endcolumn="87" rule="LocalVariableCouldBeFinal" ruleset="Code Style" package="nl.tudelft.jpacman.ui" class="PacManUI" method="start" variable="VariableDeclaratorId" externalInfoUrl="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#localvariablecouldbefinal" priority="3">
 Local variable 'service' could be declared final

@@ -6,6 +6,7 @@ import java.util.Map;
 
 import nl.tudelft.jpacman.PacmanConfigurationException;
 import nl.tudelft.jpacman.board.Direction;
+import nl.tudelft.jpacman.level.Player;
 import nl.tudelft.jpacman.npc.ghost.GhostColor;
 
 /**
@@ -148,8 +149,5 @@ public class PacManSprites extends SpriteStore {
             throw new PacmanConfigurationException("Unable to load sprite: " + resource, e);
         }
     }
-    //refactored code added a method for player cleation createPacManPlayer()
-    public Player createPacManPlayer() {
-        return new Player(getPacmanSprites(), getPacManDeathAnimation());
-    }
+    
 }

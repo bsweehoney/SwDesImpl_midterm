@@ -183,27 +183,32 @@ public class MapParser {
      * @throws PacmanConfigurationException if map is not OK.
      */
     private void checkMapFormat(List<String> text) {
-        if (text == null) {
-            throw new PacmanConfigurationException(
-                "Input text cannot be null.");
-        }
-
-        if (text.isEmpty()) {
-            throw new PacmanConfigurationException(
-                "Input text must consist of at least 1 row.");
-        }
-
+        validateNotNullOrEmpty(text);
+        
         int width = text.get(0).length();
+        validateWidth(width);
+        validateLineConsistency(text, width);
+    }
 
-        if (width == 0) {
-            throw new PacmanConfigurationException(
-                "Input text lines cannot be empty.");
+    private void validateNotNullOrEmpty(List<String> text) {
+        if (text == null) {
+            throw new PacmanConfigurationException("Input text cannot be null.");
         }
+        if (text.isEmpty()) {
+            throw new PacmanConfigurationException("Input text must consist of at least 1 row.");
+        }
+    }
 
+    private void validateWidth(int width) {
+        if (width == 0) {
+            throw new PacmanConfigurationException("Input text lines cannot be empty.");
+        }
+    }
+
+    private void validateLineConsistency(List<String> text, int width) {
         for (String line : text) {
             if (line.length() != width) {
-                throw new PacmanConfigurationException(
-                    "Input text lines are not of equal width.");
+                throw new PacmanConfigurationException("Input text lines are not of equal width.");
             }
         }
     }

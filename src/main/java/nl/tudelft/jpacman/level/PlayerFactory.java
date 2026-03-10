@@ -31,7 +31,7 @@ public class PlayerFactory {
      */
     //LawOfDemeter Violation found
     public Player createPacMan() {
-        return new Player(getSprites().getPacmanSprites(), getSprites().getPacManDeathAnimation());
+        return sprites.createPacManPlayer();
     }
 
     /**

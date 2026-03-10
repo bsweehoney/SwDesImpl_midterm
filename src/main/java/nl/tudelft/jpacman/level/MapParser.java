@@ -86,53 +86,37 @@ public class MapParser {
         }
     }
 
-    /**
-     * Adds a square to the grid based on a given character. These
-     * character come from the map files and describe the type
-     * of square.
-     *
-     * @param grid
-     *            The grid of squares with board[x][y] being the
-     *            square at column x, row y.
-     * @param ghosts
-     *            List of all ghosts that were added to the map.
-     * @param startPositions
-     *            List of all start positions that were added
-     *            to the map.
-     * @param x
-     *            x coordinate of the square.
-     * @param y
-     *            y coordinate of the square.
-     * @param c
-     *            Character describing the square type.
-     */
     protected void addSquare(Square[][] grid, List<Ghost> ghosts,
                              List<Square> startPositions, int x, int y, char c) {
+        Square square = boardCreator.createGround();
+        grid[x][y] = square;
+
         switch (c) {
-            case ' ':
-                grid[x][y] = boardCreator.createGround();
-                break;
             case '#':
                 grid[x][y] = boardCreator.createWall();
                 break;
             case '.':
-                Square pelletSquare = boardCreator.createGround();
-                grid[x][y] = pelletSquare;
-                levelCreator.createPellet().occupy(pelletSquare);
+                addPellet(square);
                 break;
             case 'G':
-                Square ghostSquare = makeGhostSquare(ghosts, levelCreator.createGhost());
-                grid[x][y] = ghostSquare;
+                addGhost(ghosts, square);
                 break;
             case 'P':
-                Square playerSquare = boardCreator.createGround();
-                grid[x][y] = playerSquare;
-                startPositions.add(playerSquare);
+                startPositions.add(square);
                 break;
             default:
-                throw new PacmanConfigurationException("Invalid character at "
-                    + x + "," + y + ": " + c);
+                break;
         }
+    }
+
+    private void addPellet(Square square) {
+        levelCreator.createPellet().occupy(square);
+    }
+
+    private void addGhost(List<Ghost> ghosts, Square square) {
+        Ghost ghost = levelCreator.createGhost();
+        ghosts.add(ghost);
+        ghost.occupy(square);
     }
 
     /**

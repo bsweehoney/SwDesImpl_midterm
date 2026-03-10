@@ -146,7 +146,6 @@ public class MapParser {
      * @throws PacmanConfigurationException If text lines are not properly formatted.
      */
     public Level parseMap(List<String> text) {
-
         checkMapFormat(text);
 
         int height = text.size();
@@ -155,10 +154,15 @@ public class MapParser {
         char[][] map = new char[width][height];
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                map[x][y] = text.get(y).charAt(x);
+                // Change the line below:
+                map[x][y] = getCharAt(text, x, y);
             }
         }
         return parseMap(map);
+    }
+
+    private char getCharAt(List<String> text, int x, int y) {
+        return text.get(y).charAt(x);
     }
 
     /**

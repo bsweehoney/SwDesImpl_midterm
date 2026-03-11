@@ -1,6 +1,11 @@
 package nl.tudelft.jpacman.level;
 
+import java.util.Map;
+
+import nl.tudelft.jpacman.board.Direction;
+import nl.tudelft.jpacman.sprite.AnimatedSprite;
 import nl.tudelft.jpacman.sprite.PacManSprites;
+import nl.tudelft.jpacman.sprite.Sprite;
 
 /**
  * Factory that creates Players.
@@ -29,8 +34,11 @@ public class PlayerFactory {
      *
      * @return A new player.
      */
+    //LawOfDemeter Violation refactored
     public Player createPacMan() {
-        return new Player(getSprites().getPacmanSprites(), getSprites().getPacManDeathAnimation());
+        final Map<Direction, Sprite> pacmanSprites = sprites.getPacmanSprites();
+        final AnimatedSprite deathAnimation = sprites.getPacManDeathAnimation();
+        return new Player(pacmanSprites, deathAnimation);
     }
 
     /**

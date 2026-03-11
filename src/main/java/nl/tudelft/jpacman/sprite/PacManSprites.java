@@ -6,6 +6,7 @@ import java.util.Map;
 
 import nl.tudelft.jpacman.PacmanConfigurationException;
 import nl.tudelft.jpacman.board.Direction;
+import nl.tudelft.jpacman.level.Player;
 import nl.tudelft.jpacman.npc.ghost.GhostColor;
 
 /**

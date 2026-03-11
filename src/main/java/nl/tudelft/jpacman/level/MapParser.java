@@ -182,6 +182,7 @@ public class MapParser {
      * @param text Map to be checked
      * @throws PacmanConfigurationException if map is not OK.
      */
+    //CyclomaticComplexity found and refactored into smaller methods to reduce complexity and increase readability.
     private void checkMapFormat(List<String> text) {
         checkTextNotNull(text);
         checkTextNotEmpty(text);
@@ -189,18 +190,22 @@ public class MapParser {
         checkEqualWidth(text);
 
     }
+    //helpermethods for checkMapFormat, each checks a specific aspect of the text and throws an exception if the check fails.
+    //check if the text is null, if it is, throw an exception.
     private void checkTextNotNull(List<String> text) {
         if (text == null) {
             throw new PacmanConfigurationException(
                 "Input text cannot be null.");
         }
     }
+    //check if the text is empty, if it is, throw an exception.
     private void checkTextNotEmpty(List<String> text) {
         if (text.isEmpty()) {
             throw new PacmanConfigurationException(
                 "Input text must consist of at least 1 row.");
         }
     }
+    //check if the lines in the text are empty, if they are, throw an exception.
     private void checkLinesNotEmpty(List<String> text) {
         int width = text.get(0).length();
 
@@ -209,6 +214,7 @@ public class MapParser {
                 "Input text lines cannot be empty.");
         }
     }
+    //check if the lines in the text are of equal width, if they are not, throw an exception.
     private void checkEqualWidth(List<String> text) {
         int width = text.get(0).length();
 

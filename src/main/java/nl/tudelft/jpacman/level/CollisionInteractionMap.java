@@ -11,7 +11,7 @@ import nl.tudelft.jpacman.board.Unit;
  * A map of possible collisions and their handlers.
  *
  * @author Michael de Jong
- * @author Jeroen Roosen 
+ * @author Jeroen Roosen
  */
 public class CollisionInteractionMap implements CollisionMap {
 
@@ -36,7 +36,6 @@ public class CollisionInteractionMap implements CollisionMap {
      *            The collider type.
      * @param <C2>
      *            The collidee (unit that was moved into) type.
-     *
      * @param collider
      *            The collider type.
      * @param collidee
@@ -56,7 +55,6 @@ public class CollisionInteractionMap implements CollisionMap {
      *            The collider type.
      * @param <C2>
      *            The collidee (unit that was moved into) type.
-     *
      * @param collider
      *            The collider type.
      * @param collidee
@@ -78,7 +76,7 @@ public class CollisionInteractionMap implements CollisionMap {
     }
 
     /**
-     * Adds the collision interaction..
+     * Adds the collision interaction.
      *
      * @param collider
      *            The collider type.
@@ -88,13 +86,26 @@ public class CollisionInteractionMap implements CollisionMap {
      *            The handler that handles the collision.
      */
     private void addHandler(Class<? extends Unit> collider,
-                            Class<? extends Unit> collidee, CollisionHandler<?, ?> handler) {
+                            Class<? extends Unit> collidee,
+                            CollisionHandler<?, ?> handler) {
+        Map<Class<? extends Unit>, CollisionHandler<?, ?>> collisionMap =
+            getOrCreateCollisionMap(collider);
+        collisionMap.put(collidee, handler);
+    }
+
+    /**
+     * Returns the collision handler map for a collider type, creating it if needed.
+     *
+     * @param collider
+     *            The collider type.
+     * @return The handler map for that collider type.
+     */
+    private Map<Class<? extends Unit>, CollisionHandler<?, ?>> getOrCreateCollisionMap(
+        Class<? extends Unit> collider) {
         if (!handlers.containsKey(collider)) {
             handlers.put(collider, new HashMap<>());
         }
-
-        Map<Class<? extends Unit>, CollisionHandler<?, ?>> map = handlers.get(collider);
-        map.put(collidee, handler);
+        return handlers.get(collider);
     }
 
     /**
@@ -105,7 +116,6 @@ public class CollisionInteractionMap implements CollisionMap {
      *            The collider type.
      * @param <C2>
      *            The collidee (unit that was moved into) type.
-     *
      * @param collider
      *            The collider.
      * @param collidee
@@ -113,30 +123,45 @@ public class CollisionInteractionMap implements CollisionMap {
      */
     @SuppressWarnings("unchecked")
     @Override
-    public <C1 extends Unit, C2 extends Unit> void collide(C1 collider,
-                                                           C2 collidee) {
-        Class<? extends Unit> colliderKey = getMostSpecificClass(handlers, collider.getClass());
-        if (colliderKey == null) {
-            return;
+    public <C1 extends Unit, C2 extends Unit> void collide(C1 collider, C2 collidee) {
+        CollisionHandler<C1, C2> collisionHandler = findHandler(collider, collidee);
+        if (collisionHandler != null) {
+            collisionHandler.handleCollision(collider, collidee);
         }
-
-        Map<Class<? extends Unit>, CollisionHandler<?, ?>> map = handlers.get(colliderKey);
-        Class<? extends Unit> collideeKey = getMostSpecificClass(map, collidee.getClass());
-        if (collideeKey == null) {
-            return;
-        }
-
-        CollisionHandler<C1, C2> collisionHandler = (CollisionHandler<C1, C2>) map.get(collideeKey);
-        if (collisionHandler == null) {
-            return;
-        }
-
-        collisionHandler.handleCollision(collider, collidee);
     }
 
     /**
-     * Figures out the most specific class that is listed in the map. I.e. if A
-     * extends B and B is listed while requesting A, then B will be returned.
+     * Finds the most specific collision handler for two units.
+     *
+     * @param <C1>
+     *            The collider type.
+     * @param <C2>
+     *            The collidee type.
+     * @param collider
+     *            The collider.
+     * @param collidee
+     *            The collidee.
+     * @return The collision handler, or <code>null</code> if none exists.
+     */
+    @SuppressWarnings("unchecked")
+    private <C1 extends Unit, C2 extends Unit> CollisionHandler<C1, C2> findHandler(
+        C1 collider, C2 collidee) {
+        Class<? extends Unit> colliderKey = getMostSpecificClass(handlers, collider.getClass());
+        if (colliderKey == null) {
+            return null;
+        }
+
+        Map<Class<? extends Unit>, CollisionHandler<?, ?>> collisionMap = handlers.get(colliderKey);
+        Class<? extends Unit> collideeKey = getMostSpecificClass(collisionMap, collidee.getClass());
+        if (collideeKey == null) {
+            return null;
+        }
+
+        return (CollisionHandler<C1, C2>) collisionMap.get(collideeKey);
+    }
+
+    /**
+     * Figures out the most specific class that is listed in the map.
      *
      * @param map
      *            The map with the key collection to find a matching class in.
@@ -159,13 +184,11 @@ public class CollisionInteractionMap implements CollisionMap {
      * Returns a list of all classes and interfaces the class inherits.
      *
      * @param clazz
-     *            The class to create a list of super classes and interfaces
-     *            for.
+     *            The class to create a list of super classes and interfaces for.
      * @return A list of all classes and interfaces the class inherits.
      */
     @SuppressWarnings("unchecked")
-    private List<Class<? extends Unit>> getInheritance(
-        Class<? extends Unit> clazz) {
+    private List<Class<? extends Unit>> getInheritance(Class<? extends Unit> clazz) {
         List<Class<? extends Unit>> found = new ArrayList<>();
         found.add(clazz);
 
@@ -190,8 +213,6 @@ public class CollisionInteractionMap implements CollisionMap {
     /**
      * Handles the collision between two colliding parties.
      *
-     * @author Michael de Jong
-     *
      * @param <C1>
      *            The collider type.
      * @param <C2>
@@ -211,9 +232,7 @@ public class CollisionInteractionMap implements CollisionMap {
     }
 
     /**
-     * An symmetrical copy of a collision hander.
-     *
-     * @author Michael de Jong
+     * A symmetrical copy of a collision handler.
      *
      * @param <C1>
      *            The collider type.
@@ -238,14 +257,9 @@ public class CollisionInteractionMap implements CollisionMap {
             this.handler = handler;
         }
 
-        /**
-         * Handles this collision by flipping the collider and collidee, making
-         * it compatible with the initial collision.
-         */
         @Override
         public void handleCollision(C1 collider, C2 collidee) {
             handler.handleCollision(collidee, collider);
         }
     }
-
 }

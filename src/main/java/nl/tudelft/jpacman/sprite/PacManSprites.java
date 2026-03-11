@@ -149,5 +149,4 @@ public class PacManSprites extends SpriteStore {
             throw new PacmanConfigurationException("Unable to load sprite: " + resource, e);
         }
     }
-    
 }

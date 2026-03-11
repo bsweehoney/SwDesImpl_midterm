@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import main.java.nl.tudelft.jpacman.level.CollisionHandlerRegistry;
 import nl.tudelft.jpacman.board.Unit;
 
 /**
@@ -18,14 +19,13 @@ public class CollisionInteractionMap implements CollisionMap {
     /**
      * The collection of collision handlers.
      */
-    private final Map<Class<? extends Unit>,
-        Map<Class<? extends Unit>, CollisionHandler<?, ?>>> handlers;
+    private final CollisionHandlerRegistry registry;
 
     /**
      * Creates a new, empty collision map.
      */
     public CollisionInteractionMap() {
-        this.handlers = new HashMap<>();
+        this.registry = new CollisionHandlerRegistry();
     }
 
     /**
@@ -88,14 +88,11 @@ public class CollisionInteractionMap implements CollisionMap {
      *            The handler that handles the collision.
      */
     private void addHandler(Class<? extends Unit> collider,
-                            Class<? extends Unit> collidee, CollisionHandler<?, ?> handler) {
-        if (!handlers.containsKey(collider)) {
-            handlers.put(collider, new HashMap<>());
-        }
+                        Class<? extends Unit> collidee,
+                        CollisionHandler<?, ?> handler) {
 
-        Map<Class<? extends Unit>, CollisionHandler<?, ?>> map = handlers.get(collider);
-        map.put(collidee, handler);
-    }
+    registry.addHandler(collider, collidee, handler);
+}
 
     /**
      * Handles the collision between two colliding parties, if a suitable
@@ -115,12 +112,12 @@ public class CollisionInteractionMap implements CollisionMap {
     @Override
     public <C1 extends Unit, C2 extends Unit> void collide(C1 collider,
                                                            C2 collidee) {
-        Class<? extends Unit> colliderKey = getMostSpecificClass(handlers, collider.getClass());
+        Class<? extends Unit> colliderKey = getMostSpecificClass(registry.getHandlers(), collider.getClass());
         if (colliderKey == null) {
             return;
         }
 
-        Map<Class<? extends Unit>, CollisionHandler<?, ?>> map = handlers.get(colliderKey);
+        Map<Class<? extends Unit>, CollisionHandler<?, ?>> map = registry.getHandlerMap(colliderKey);
         Class<? extends Unit> collideeKey = getMostSpecificClass(map, collidee.getClass());
         if (collideeKey == null) {
             return;

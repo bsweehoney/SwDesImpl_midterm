@@ -13,6 +13,7 @@ import nl.tudelft.jpacman.board.BoardFactory;
 import nl.tudelft.jpacman.board.Square;
 import nl.tudelft.jpacman.npc.Ghost;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import main.java.nl.tudelft.jpacman.level.MapFormatValidator;
 
 /**
  * Creates new {@link Level}s from text representations.
@@ -25,6 +26,7 @@ public class MapParser {
      * The factory that creates the levels.
      */
     private final LevelFactory levelCreator;
+    private final MapFormatValidator validator = new MapFormatValidator();
 
     /**
      * The factory that creates the squares and board.
@@ -65,26 +67,25 @@ public class MapParser {
         int width = map.length;
         int height = map[0].length;
 
-        Square[][] grid = new Square[width][height];
+        GridBuilderContext context = new GridBuilderContext(width, height);
 
-        List<Ghost> ghosts = new ArrayList<>();
-        List<Square> startPositions = new ArrayList<>();
+        makeGrid(map, context);
 
-        makeGrid(map, width, height, grid, ghosts, startPositions);
+        Board board = boardCreator.createBoard(context.getGrid());
+        return levelCreator.createLevel(board, context.getGhosts(), context.getStartPositions());
 
-        Board board = boardCreator.createBoard(grid);
-        return levelCreator.createLevel(board, ghosts, startPositions);
     }
 
-    private void makeGrid(char[][] map, int width, int height,
-                          Square[][] grid, List<Ghost> ghosts, List<Square> startPositions) {
-        for (int x = 0; x < width; x++) {
-            for (int y = 0; y < height; y++) {
-                char c = map[x][y];
-                addSquare(grid, ghosts, startPositions, x, y, c);
-            }
+    //First Refactoring
+    private void makeGrid(char[][] map, GridBuilderContext context) {
+    for (int x = 0; x < context.getWidth(); x++) {
+        for (int y = 0; y < context.getHeight(); y++) {
+            char c = map[x][y];
+            addSquare(context, x, y, c);
         }
     }
+}
+
 
     /**
      * Adds a square to the grid based on a given character. These
@@ -106,34 +107,47 @@ public class MapParser {
      * @param c
      *            Character describing the square type.
      */
-    protected void addSquare(Square[][] grid, List<Ghost> ghosts,
-                             List<Square> startPositions, int x, int y, char c) {
-        switch (c) {
-            case ' ':
-                grid[x][y] = boardCreator.createGround();
-                break;
-            case '#':
-                grid[x][y] = boardCreator.createWall();
-                break;
-            case '.':
-                Square pelletSquare = boardCreator.createGround();
-                grid[x][y] = pelletSquare;
-                levelCreator.createPellet().occupy(pelletSquare);
-                break;
-            case 'G':
-                Square ghostSquare = makeGhostSquare(ghosts, levelCreator.createGhost());
-                grid[x][y] = ghostSquare;
-                break;
-            case 'P':
-                Square playerSquare = boardCreator.createGround();
-                grid[x][y] = playerSquare;
-                startPositions.add(playerSquare);
-                break;
-            default:
-                throw new PacmanConfigurationException("Invalid character at "
-                    + x + "," + y + ": " + c);
-        }
+
+    //Second Refactoring
+    protected void addSquare(GridBuilderContext context, int x, int y, char c){
+
+    Square[][] grid = context.getGrid();
+    List<Ghost> ghosts = context.getGhosts();
+    List<Square> startPositions = context.getStartPositions();
+
+    switch (c) {
+        case ' ':
+            grid[x][y] = boardCreator.createGround();
+            break;
+
+        case '#':
+            grid[x][y] = boardCreator.createWall();
+            break;
+
+        case '.':
+            Square pelletSquare = boardCreator.createGround();
+            grid[x][y] = pelletSquare;
+            levelCreator.createPellet().occupy(pelletSquare);
+            break;
+
+        case 'G':
+            Square ghostSquare = makeGhostSquare(ghosts, levelCreator.createGhost());
+            grid[x][y] = ghostSquare;
+            break;
+
+        case 'P':
+            Square playerSquare = boardCreator.createGround();
+            grid[x][y] = playerSquare;
+            startPositions.add(playerSquare);
+            break;
+
+        default:
+            throw new PacmanConfigurationException(
+                "Invalid character at " + x + "," + y + ": " + c
+            );
     }
+}
+
 
     /**
      * creates a Square with the specified ghost on it
@@ -163,7 +177,7 @@ public class MapParser {
      */
     public Level parseMap(List<String> text) {
 
-        checkMapFormat(text);
+        validator.checkMapFormat(text);
 
         int height = text.size();
         int width = text.get(0).length();
@@ -177,36 +191,8 @@ public class MapParser {
         return parseMap(map);
     }
 
-    /**
-     * Check the correctness of the map lines in the text.
-     * @param text Map to be checked
-     * @throws PacmanConfigurationException if map is not OK.
-     */
-    private void checkMapFormat(List<String> text) {
-        if (text == null) {
-            throw new PacmanConfigurationException(
-                "Input text cannot be null.");
-        }
-
-        if (text.isEmpty()) {
-            throw new PacmanConfigurationException(
-                "Input text must consist of at least 1 row.");
-        }
-
-        int width = text.get(0).length();
-
-        if (width == 0) {
-            throw new PacmanConfigurationException(
-                "Input text lines cannot be empty.");
-        }
-
-        for (String line : text) {
-            if (line.length() != width) {
-                throw new PacmanConfigurationException(
-                    "Input text lines are not of equal width.");
-            }
-        }
-    }
+    
+    
 
     /**
      * Parses the provided input stream as a character stream and passes it

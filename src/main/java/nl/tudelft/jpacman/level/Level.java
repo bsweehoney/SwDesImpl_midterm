@@ -21,7 +21,7 @@ import nl.tudelft.jpacman.npc.Ghost;
  * A level of Pac-Man. A level consists of the board with the players and the
  * AIs on it.
  *
- * @author Jeroen Roosen 
+ * @author Jeroen Roosen
  */
 @SuppressWarnings("PMD.TooManyMethods")
 public class Level {
@@ -174,23 +174,61 @@ public class Level {
         assert direction != null;
         assert unit.hasSquare();
 
-        if (!isInProgress()) {
+        if (!canMove(unit, direction)) {
             return;
         }
 
         synchronized (moveLock) {
-            unit.setDirection(direction);
-            Square location = unit.getSquare();
-            Square destination = location.getSquareAt(direction);
+            performMove(unit, direction);
+            notifyIfGameStateChanged();
+        }
+    }
 
-            if (destination.isAccessibleTo(unit)) {
-                List<Unit> occupants = destination.getOccupants();
-                unit.occupy(destination);
-                for (Unit occupant : occupants) {
-                    collisions.collide(unit, occupant);
-                }
-            }
-            updateObservers();
+    /**
+     * Checks whether a move attempt should be processed.
+     *
+     * @param unit
+     *            The unit to move.
+     * @param direction
+     *            The requested direction.
+     * @return <code>true</code> iff the move should proceed.
+     */
+    private boolean canMove(Unit unit, Direction direction) {
+        return isInProgress() && unit != null && direction != null && unit.hasSquare();
+    }
+
+    /**
+     * Performs the move and collision handling for a unit.
+     *
+     * @param unit
+     *            The unit to move.
+     * @param direction
+     *            The direction to move in.
+     */
+    private void performMove(Unit unit, Direction direction) {
+        unit.setDirection(direction);
+        Square location = unit.getSquare();
+        Square destination = location.getSquareAt(direction);
+
+        if (destination.isAccessibleTo(unit)) {
+            List<Unit> occupants = destination.getOccupants();
+            unit.occupy(destination);
+            handleCollisions(unit, occupants);
+        }
+    }
+
+    /**
+     * Handles collisions between a moved unit and the previous occupants of its
+     * destination square.
+     *
+     * @param unit
+     *            The unit that moved.
+     * @param occupants
+     *            The units already occupying the destination square.
+     */
+    private void handleCollisions(Unit unit, List<Unit> occupants) {
+        for (Unit occupant : occupants) {
+            collisions.collide(unit, occupant);
         }
     }
 
@@ -205,7 +243,7 @@ public class Level {
             }
             startNPCs();
             inProgress = true;
-            updateObservers();
+            notifyIfGameStateChanged();
         }
     }
 
@@ -262,16 +300,30 @@ public class Level {
     /**
      * Updates the observers about the state of this level.
      */
-    private void updateObservers() {
+    private void notifyIfGameStateChanged() {
         if (!isAnyPlayerAlive()) {
-            for (LevelObserver observer : observers) {
-                observer.levelLost();
-            }
+            notifyLevelLost();
         }
         if (remainingPellets() == 0) {
-            for (LevelObserver observer : observers) {
-                observer.levelWon();
-            }
+            notifyLevelWon();
+        }
+    }
+
+    /**
+     * Notifies all observers that the level has been lost.
+     */
+    private void notifyLevelLost() {
+        for (LevelObserver observer : observers) {
+            observer.levelLost();
+        }
+    }
+
+    /**
+     * Notifies all observers that the level has been won.
+     */
+    private void notifyLevelWon() {
+        for (LevelObserver observer : observers) {
+            observer.levelWon();
         }
     }
 

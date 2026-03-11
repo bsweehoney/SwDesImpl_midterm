@@ -11,7 +11,7 @@ import nl.tudelft.jpacman.points.PointCalculator;
 /**
  * A basic implementation of a Pac-Man game.
  *
- * @author Jeroen Roosen 
+ * @author Jeroen Roosen
  */
 public abstract class Game implements LevelObserver {
 
@@ -47,15 +47,24 @@ public abstract class Game implements LevelObserver {
      */
     public void start() {
         synchronized (progressLock) {
-            if (isInProgress()) {
+            if (!canStartGame()) {
                 return;
             }
-            if (getLevel().isAnyPlayerAlive() && getLevel().remainingPellets() > 0) {
-                inProgress = true;
-                getLevel().addObserver(this);
-                getLevel().start();
-            }
+            inProgress = true;
+            getLevel().addObserver(this);
+            getLevel().start();
         }
+    }
+
+    /**
+     * Checks whether the game can be started.
+     *
+     * @return <code>true</code> iff the game is allowed to start.
+     */
+    private boolean canStartGame() {
+        return !isInProgress()
+            && getLevel().isAnyPlayerAlive()
+            && getLevel().remainingPellets() > 0;
     }
 
     /**
@@ -98,7 +107,6 @@ public abstract class Game implements LevelObserver {
      */
     public void move(Player player, Direction direction) {
         if (isInProgress()) {
-            // execute player move.
             getLevel().move(player, direction);
             pointCalculator.pacmanMoved(player, direction);
         }

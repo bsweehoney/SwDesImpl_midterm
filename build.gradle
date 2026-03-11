@@ -70,9 +70,12 @@ checkstyle {
 }
 
 pmd {
-    ruleSetFiles "pmd-rules.xml"
-    ruleSets = []
+    toolVersion = "6.21.0"
+    ignoreFailures = false
+    ruleSets = ["category/java/design.xml"]
+    ruleSetFiles = files()
 }
+
 
 tasks.withType(com.github.spotbugs.SpotBugsTask) {
     reports {

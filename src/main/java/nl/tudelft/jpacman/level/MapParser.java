@@ -76,15 +76,16 @@ public class MapParser {
 
     }
 
-    private void makeGrid(char[][] map, int width, int height,
-                          Square[][] grid, List<Ghost> ghosts, List<Square> startPositions) {
-        for (int x = 0; x < width; x++) {
-            for (int y = 0; y < height; y++) {
-                char c = map[x][y];
-                addSquare(grid, ghosts, startPositions, x, y, c);
-            }
+    //First Refactoring
+    private void makeGrid(char[][] map, GridBuilderContext context) {
+    for (int x = 0; x < context.getWidth(); x++) {
+        for (int y = 0; y < context.getHeight(); y++) {
+            char c = map[x][y];
+            addSquare(context, x, y, c);
         }
     }
+}
+
 
     /**
      * Adds a square to the grid based on a given character. These
@@ -106,34 +107,47 @@ public class MapParser {
      * @param c
      *            Character describing the square type.
      */
-    protected void addSquare(Square[][] grid, List<Ghost> ghosts,
-                             List<Square> startPositions, int x, int y, char c) {
-        switch (c) {
-            case ' ':
-                grid[x][y] = boardCreator.createGround();
-                break;
-            case '#':
-                grid[x][y] = boardCreator.createWall();
-                break;
-            case '.':
-                Square pelletSquare = boardCreator.createGround();
-                grid[x][y] = pelletSquare;
-                levelCreator.createPellet().occupy(pelletSquare);
-                break;
-            case 'G':
-                Square ghostSquare = makeGhostSquare(ghosts, levelCreator.createGhost());
-                grid[x][y] = ghostSquare;
-                break;
-            case 'P':
-                Square playerSquare = boardCreator.createGround();
-                grid[x][y] = playerSquare;
-                startPositions.add(playerSquare);
-                break;
-            default:
-                throw new PacmanConfigurationException("Invalid character at "
-                    + x + "," + y + ": " + c);
-        }
+
+    //Second Refactoring
+    protected void addSquare(GridBuilderContext context, int x, int y, char c){
+
+    Square[][] grid = context.getGrid();
+    List<Ghost> ghosts = context.getGhosts();
+    List<Square> startPositions = context.getStartPositions();
+
+    switch (c) {
+        case ' ':
+            grid[x][y] = boardCreator.createGround();
+            break;
+
+        case '#':
+            grid[x][y] = boardCreator.createWall();
+            break;
+
+        case '.':
+            Square pelletSquare = boardCreator.createGround();
+            grid[x][y] = pelletSquare;
+            levelCreator.createPellet().occupy(pelletSquare);
+            break;
+
+        case 'G':
+            Square ghostSquare = makeGhostSquare(ghosts, levelCreator.createGhost());
+            grid[x][y] = ghostSquare;
+            break;
+
+        case 'P':
+            Square playerSquare = boardCreator.createGround();
+            grid[x][y] = playerSquare;
+            startPositions.add(playerSquare);
+            break;
+
+        default:
+            throw new PacmanConfigurationException(
+                "Invalid character at " + x + "," + y + ": " + c
+            );
     }
+}
+
 
     /**
      * creates a Square with the specified ghost on it

@@ -87,7 +87,7 @@ public class LevelFactory {
         // We'll adopt the simple collision map for now.
         CollisionMap collisionMap = new PlayerCollisions(pointCalculator);
 
-        return new Level(board, ghosts, startPositions, collisionMap);
+        return new Level(new LevelConfiguration(board, ghosts, startPositions, collisionMap));
     }
 
     /**

@@ -28,53 +28,34 @@ public class CollisionInteractionMap implements CollisionMap {
         this.handlers = new HashMap<>();
     }
 
+
     /**
-     * Adds a two-way collision interaction to this collection, i.e. the
-     * collision handler will be used for both C1 versus C2 and C2 versus C1.
+     * Registers a two-way collision handler for C1 vs C2 and C2 vs C1.
      *
-     * @param <C1>
-     *            The collider type.
-     * @param <C2>
-     *            The collidee (unit that was moved into) type.
-     *
-     * @param collider
-     *            The collider type.
-     * @param collidee
-     *            The collidee type.
-     * @param handler
-     *            The handler that handles the collision.
+     * @param <C1>      The collider type.
+     * @param <C2>      The collidee type.
+     * @param collider  The collider class.
+     * @param collidee  The collidee class.
+     * @param handler   The handler for this collision.
      */
-    public <C1 extends Unit, C2 extends Unit> void onCollision(
+    public <C1 extends Unit, C2 extends Unit> void registerSymmetric(
         Class<C1> collider, Class<C2> collidee, CollisionHandler<C1, C2> handler) {
-        onCollision(collider, collidee, true, handler);
+        addHandler(collider, collidee, handler);
+        addHandler(collidee, collider, new InverseCollisionHandler<>(handler));
     }
 
     /**
-     * Adds a collision interaction to this collection.
+     * Registers a one-way collision handler for C1 vs C2 only.
      *
-     * @param <C1>
-     *            The collider type.
-     * @param <C2>
-     *            The collidee (unit that was moved into) type.
-     *
-     * @param collider
-     *            The collider type.
-     * @param collidee
-     *            The collidee type.
-     * @param symetric
-     *            <code>true</code> if this collision is used for both
-     *            C1 against C2 and vice versa;
-     *            <code>false</code> if only for C1 against C2.
-     * @param handler
-     *            The handler that handles the collision.
+     * @param <C1>      The collider type.
+     * @param <C2>      The collidee type.
+     * @param collider  The collider class.
+     * @param collidee  The collidee class.
+     * @param handler   The handler for this collision.
      */
-    public <C1 extends Unit, C2 extends Unit> void onCollision(
-        Class<C1> collider, Class<C2> collidee, boolean symetric,
-        CollisionHandler<C1, C2> handler) {
+    public <C1 extends Unit, C2 extends Unit> void registerAsymmetric(
+        Class<C1> collider, Class<C2> collidee, CollisionHandler<C1, C2> handler) {
         addHandler(collider, collidee, handler);
-        if (symetric) {
-            addHandler(collidee, collider, new InverseCollisionHandler<>(handler));
-        }
     }
 
     /**

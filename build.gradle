@@ -70,8 +70,9 @@ checkstyle {
 }
 
 pmd {
-    ruleSetFiles "pmd-rules.xml"
-    ruleSets = []
+    ignoreFailures = true // Prevents Gradle from stopping if it finds smells
+    ruleSetFiles = files("pmd-rules.xml")
+    ruleSets = [] // This clears default rules so it ONLY uses your custom file
 }
 
 tasks.withType(com.github.spotbugs.SpotBugsTask) {

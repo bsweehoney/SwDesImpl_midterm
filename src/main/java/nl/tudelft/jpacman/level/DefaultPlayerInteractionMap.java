@@ -46,14 +46,14 @@ public class DefaultPlayerInteractionMap implements CollisionMap {
     private CollisionInteractionMap defaultCollisions() {
         CollisionInteractionMap collisionMap = new CollisionInteractionMap();
 
-        collisionMap.onCollision(Player.class, Ghost.class,
+        collisionMap.registerSymmetric(Player.class, Ghost.class,
             (player, ghost) -> {
                 pointCalculator.collidedWithAGhost(player, ghost);
                 player.setAlive(false);
                 player.setKiller(ghost);
             });
 
-        collisionMap.onCollision(Player.class, Pellet.class,
+        collisionMap.registerAsymmetric(Player.class, Pellet.class,
             (player, pellet) -> {
                 pointCalculator.consumedAPellet(player, pellet);
                 pellet.leaveSquare();

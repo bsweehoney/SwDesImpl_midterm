@@ -10,7 +10,7 @@ import nl.tudelft.jpacman.sprite.Sprite;
 /**
  * A player operated unit in our game.
  *
- * @author Jeroen Roosen 
+ * @author Jeroen Roosen
  */
 public class Player extends Unit {
 
@@ -74,13 +74,38 @@ public class Player extends Unit {
      */
     public void setAlive(boolean isAlive) {
         if (isAlive) {
-            deathSprite.setAnimating(false);
-            this.killer = null;
+            revive();
+        } else {
+            markDead();
         }
-        if (!isAlive) {
-            deathSprite.restart();
-        }
-        this.alive = isAlive;
+    }
+
+    /**
+     * Kills this player and records the unit responsible.
+     *
+     * @param killer
+     *            The unit responsible for the player's death.
+     */
+    public void kill(Unit killer) {
+        this.killer = killer;
+        markDead();
+    }
+
+    /**
+     * Revives this player and clears the recorded killer.
+     */
+    public void revive() {
+        deathSprite.setAnimating(false);
+        this.killer = null;
+        this.alive = true;
+    }
+
+    /**
+     * Marks this player as dead and starts the death animation.
+     */
+    private void markDead() {
+        deathSprite.restart();
+        this.alive = false;
     }
 
     /**
@@ -95,10 +120,11 @@ public class Player extends Unit {
     /**
      * Sets the cause of death.
      *
-     * @param killer is set if collision with ghost happens.
+     * @param killer
+     *            is set if collision with ghost happens.
      */
     public void setKiller(Unit killer) {
-        this.killer =  killer;
+        this.killer = killer;
     }
 
     /**

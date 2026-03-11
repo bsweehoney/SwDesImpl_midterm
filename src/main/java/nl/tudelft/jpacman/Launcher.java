@@ -11,6 +11,7 @@ import nl.tudelft.jpacman.game.GameFactory;
 import nl.tudelft.jpacman.level.Level;
 import nl.tudelft.jpacman.level.LevelFactory;
 import nl.tudelft.jpacman.level.MapParser;
+import nl.tudelft.jpacman.level.ParserContext;
 import nl.tudelft.jpacman.level.Player;
 import nl.tudelft.jpacman.level.PlayerFactory;
 import nl.tudelft.jpacman.npc.ghost.GhostFactory;
@@ -99,10 +100,14 @@ public class Launcher {
 
     /**
      * @return A new map parser object using the factories from
-     *         {@link #getLevelFactory()} and {@link #getBoardFactory()}.
+     * {@link #getLevelFactory()} and {@link #getBoardFactory()}.
      */
     protected MapParser getMapParser() {
-        return new MapParser(getLevelFactory(), getBoardFactory());
+        ParserContext components = new ParserContext(
+            getLevelFactory(), 
+            getBoardFactory(), 
+            getGhostFactory());
+        return new MapParser(components);
     }
 
     /**

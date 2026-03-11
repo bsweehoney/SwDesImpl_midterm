@@ -8,6 +8,7 @@ import nl.tudelft.jpacman.board.Square;
 import nl.tudelft.jpacman.board.Unit;
 import nl.tudelft.jpacman.level.LevelFactory;
 import nl.tudelft.jpacman.level.MapParser;
+import nl.tudelft.jpacman.level.ParserContext;
 import nl.tudelft.jpacman.level.Pellet;
 import nl.tudelft.jpacman.npc.Ghost;
 import nl.tudelft.jpacman.points.PointCalculator;
@@ -45,7 +46,8 @@ class NavigationTest {
             sprites,
             new GhostFactory(sprites),
             mock(PointCalculator.class));
-        parser = new MapParser(levelFactory, new BoardFactory(sprites));
+        ParserContext context = new ParserContext(levelFactory, new BoardFactory(sprites), null);
+        parser = new MapParser(context);
     }
 
     /**

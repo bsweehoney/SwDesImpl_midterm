@@ -1,21 +1,14 @@
 package nl.tudelft.jpacman.level;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 import nl.tudelft.jpacman.board.Board;
 import nl.tudelft.jpacman.board.Direction;
 import nl.tudelft.jpacman.board.Square;
 import nl.tudelft.jpacman.board.Unit;
-import nl.tudelft.jpacman.npc.Ghost;
 
 /**
  * A level of Pac-Man. A level consists of the board with the players and the
@@ -45,7 +38,7 @@ public class Level {
     /**
      * The NPCs of this level and, if they are running, their schedules.
      */
-    private final Map<Ghost, ScheduledExecutorService> npcs;
+    private final NpcScheduler npcScheduler;
 
     /**
      * <code>true</code> iff this level is currently in progress, i.e. players
@@ -81,31 +74,19 @@ public class Level {
     /**
      * Creates a new level for the board.
      *
-     * @param board
-     *            The board for the level.
-     * @param ghosts
-     *            The ghosts on the board.
-     * @param startPositions
-     *            The squares on which players start on this board.
-     * @param collisionMap
-     *            The collection of collisions that should be handled.
+     * @param config
+     *            The configuration containing board, ghosts, start positions,
+     *            and collision map for this level.
      */
-    public Level(Board board, List<Ghost> ghosts, List<Square> startPositions,
-                 CollisionMap collisionMap) {
-        assert board != null;
-        assert ghosts != null;
-        assert startPositions != null;
-
-        this.board = board;
+    public Level(LevelConfiguration config) {
+        assert config != null;
+        this.board = config.getBoard();
         this.inProgress = false;
-        this.npcs = new HashMap<>();
-        for (Ghost ghost : ghosts) {
-            npcs.put(ghost, null);
-        }
-        this.startSquares = startPositions;
+        this.npcScheduler = new NpcScheduler(config.getGhosts());
+        this.startSquares = config.getStartPositions();
         this.startSquareIndex = 0;
         this.players = new ArrayList<>();
-        this.collisions = collisionMap;
+        this.collisions = config.getCollisionMap();
         this.observers = new HashSet<>();
     }
 
@@ -227,14 +208,7 @@ public class Level {
      * Starts all NPC movement scheduling.
      */
     private void startNPCs() {
-        for (final Ghost npc : npcs.keySet()) {
-            ScheduledExecutorService service = Executors.newSingleThreadScheduledExecutor();
-
-            service.schedule(new NpcMoveTask(service, npc),
-                npc.getInterval() / 2, TimeUnit.MILLISECONDS);
-
-            npcs.put(npc, service);
-        }
+        npcScheduler.start(this);
     }
 
     /**
@@ -242,11 +216,7 @@ public class Level {
      * executed.
      */
     private void stopNPCs() {
-        for (Entry<Ghost, ScheduledExecutorService> entry : npcs.entrySet()) {
-            ScheduledExecutorService schedule = entry.getValue();
-            assert schedule != null;
-            schedule.shutdownNow();
-        }
+        npcScheduler.stop();
     }
 
     /**
@@ -312,46 +282,6 @@ public class Level {
         return pellets;
     }
 
-    /**
-     * A task that moves an NPC and reschedules itself after it finished.
-     *
-     * @author Jeroen Roosen
-     */
-    private final class NpcMoveTask implements Runnable {
-
-        /**
-         * The service executing the task.
-         */
-        private final ScheduledExecutorService service;
-
-        /**
-         * The NPC to move.
-         */
-        private final Ghost npc;
-
-        /**
-         * Creates a new task.
-         *
-         * @param service
-         *            The service that executes the task.
-         * @param npc
-         *            The NPC to move.
-         */
-        NpcMoveTask(ScheduledExecutorService service, Ghost npc) {
-            this.service = service;
-            this.npc = npc;
-        }
-
-        @Override
-        public void run() {
-            Direction nextMove = npc.nextMove();
-            if (nextMove != null) {
-                move(npc, nextMove);
-            }
-            long interval = npc.getInterval();
-            service.schedule(this, interval, TimeUnit.MILLISECONDS);
-        }
-    }
 
     /**
      * An observer that will be notified when the level is won or lost.

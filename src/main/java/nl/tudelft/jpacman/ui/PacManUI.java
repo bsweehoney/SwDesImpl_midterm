@@ -1,14 +1,11 @@
 package nl.tudelft.jpacman.ui;
 
-import java.awt.BorderLayout;
-import java.awt.Container;
 import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
 import nl.tudelft.jpacman.game.Game;
@@ -75,23 +72,10 @@ public class PacManUI extends JFrame {
 
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
-        PacKeyListener keys = new PacKeyListener(keyMappings);
-        addKeyListener(keys);
-
-        JPanel buttonPanel = new ButtonPanel(buttons, this);
-
-        scorePanel = new ScorePanel(game.getPlayers());
-        if (scoreFormatter != null) {
-            scorePanel.setScoreFormatter(scoreFormatter);
-        }
-
-        boardPanel = new BoardPanel(game);
-
-        Container contentPanel = getContentPane();
-        contentPanel.setLayout(new BorderLayout());
-        contentPanel.add(buttonPanel, BorderLayout.SOUTH);
-        contentPanel.add(scorePanel, BorderLayout.NORTH);
-        contentPanel.add(boardPanel, BorderLayout.CENTER);
+        UIAssembler assembler = new UIAssembler(
+            game, buttons, keyMappings, scoreFormatter, this);
+        this.scorePanel = assembler.getScorePanel();
+        this.boardPanel = assembler.getBoardPanel();
 
         pack();
     }
